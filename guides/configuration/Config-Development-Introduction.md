@@ -128,9 +128,9 @@ In this example, our top level data type is a *map*, which contains two keys `sh
 When referring to keys nested inside maps, we use a combination of the parent key(s) separated by dots `.` to identify the desired key. For example in the following config, the key `animals.elephant.color` has the value `grey`:
 
 ```yaml
-description: A collection of animals.
+description: A collection of Australian animals.
 animals:
-  elephant:
+  koala:
     color: grey
     legs: 4
   kangaroo:
@@ -188,7 +188,19 @@ A collection of animals.
 
 ### Config Types
 
-To distinguish between config files and what their purposes are, we employ a standard way of specifying the top level type, via the `type` key. This indicates what kind of [template](#Template-Types)
+To distinguish between config files and what their purposes are, we employ a standard way of specifying the top level type, via the `type` key. This indicates what kind of [template](#Template-Types) the config will follow. Reusing the example config from above, we can indicate that the config will be of type `AnimalCollectionTemplate` by adding a `type` key to the top level map like so:
+
+```yaml
+type: ANIMAL_COLLECTION
+description: A collection of Australian animals.
+animals:
+  koala:
+    color: grey
+    legs: 4
+  kangaroo:
+    color: brown
+    legs: 2
+```
 
 ### Terminology
 

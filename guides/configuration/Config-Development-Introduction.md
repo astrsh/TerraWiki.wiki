@@ -125,9 +125,10 @@ In this example, our top level data type is a *map*, which contains two keys `sh
 
 ### Referencing a Config Key
 
-When referring to keys nested inside maps, we use a combination of the parent key(s) separated by dots `.` to signify the desired key. For example in the following config, the key `animals.elephant.color` has the value `grey`:
+When referring to keys nested inside maps, we use a combination of the parent key(s) separated by dots `.` to identify the desired key. For example in the following config, the key `animals.elephant.color` has the value `grey`:
 
 ```yaml
+description: A collection of animals.
 animals:
   elephant:
     color: grey
@@ -147,15 +148,17 @@ Using the example config above, we could say that the values of both `animals.el
 
 #### `AnimalTemplate`
 
-> Defines the attributes of an animal.
+Defines the attributes of an animal.
+
+###### REQUIRED KEYS
 
 `color`: String
 
-> The color of the animal.
+- The color of the animal.
 
 `legs`: Integer
 
-> How many legs the animal has.
+- How many legs the animal has.
 
 ---
 
@@ -167,9 +170,19 @@ The documentation of `AnimalCollectionTemplate` may look like this:
 
 #### `AnimalCollectionTemplate`
 
-> A collection of animals.
+A collection of animals.
+
+###### REQUIRED KEYS
 
 `animals`: Map of [AnimalTemplate](#AnimalTemplate)
+
+> The collection of animals
+
+###### OPTIONAL KEYS
+
+`description`: String
+
+> A description of the collection.
 
 ---
 

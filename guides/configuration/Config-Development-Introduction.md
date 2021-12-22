@@ -174,9 +174,9 @@ A collection of animals.
 
 ###### REQUIRED KEYS
 
-`animals`: Map of [AnimalTemplate](#AnimalTemplate)
+`animals`: Map of [AnimalTemplate](#AnimalTemplate)s
 
-> The collection of animals
+> The collection of animals. The key name specifies the name of the animal.
 
 ###### OPTIONAL KEYS
 
@@ -188,7 +188,7 @@ A collection of animals.
 
 ### Config Types
 
-To distinguish between config files, we employ a standard way of specifying the type of config within the config file. This is done by 
+To distinguish between config files and what their purposes are, we employ a standard way of specifying the top level type, via the `type` key. This indicates what kind of [template](#Template-Types)
 
 ### Terminology
 

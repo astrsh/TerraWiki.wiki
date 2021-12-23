@@ -216,10 +216,13 @@ If we were to *document* this type, it may look like this:
 >`legs`: Integer
 >
 > - How many legs the animal has.
-> 
+>
+> --- 
 
 Great, now that we have a template to describe an animal, let's create a new template that describes a zoo of animals:
 
+> ---
+>
 > ### `ZooTemplate`
 >
 > Defines a zoo of animals.
@@ -236,8 +239,9 @@ Great, now that we have a template to describe an animal, let's create a new tem
 > 
 > - A description of the zoo and It's animals.
 >
+> ---
 
-We can now 
+We can now use `AnimalTemplate` within our new `ZooTemplate` and create a config like so:
 
 ```yaml
 description: A zoo of Australian animals.
@@ -249,14 +253,6 @@ animals:
     color: brown
     legs: 2
 ```
-
-But how does the config loader magically know that `animals.koala` and `animals.kangaroo` should be interpreted as type `AnimalTemplate` and not any other type? .. Well it doesn't yet .. Not unless the object they're contained in abides by a template too. In that case, let's declare another template called `ZooTemplate`. Our new template specifies:
-
-- A key called `description` of type `String` can optionally be specified to describe the zoo.
-
-- A key called `animals` of type `map`, where the keys are of type `string`, and the values are of type `AnimalTemplate`.
-
-We can now use `ZooTemplate` as our type for the top level object - but what determines the top level object type to be `ZooTemplate`? This is where we introduce the concept of **config types**. 
 
 ### Config Types
 

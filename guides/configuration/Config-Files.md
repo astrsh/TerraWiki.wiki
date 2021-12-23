@@ -201,6 +201,8 @@ legs: 4
 
 If we were to *document* this type, it may look like this:
 
+> ---
+>
 > ### `AnimalTemplate`
 > 
 > Defines the attributes of an animal.
@@ -234,6 +236,8 @@ Great, now that we have a template to describe an animal, let's create a new tem
 > 
 > - A description of the zoo and It's animals.
 >
+
+We can now 
 
 ```yaml
 description: A zoo of Australian animals.

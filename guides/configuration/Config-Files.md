@@ -2,27 +2,31 @@ The majority of config development involves creating and manipulating [configura
 
 This page will cover how config files are structured, how Terra interprets data from config files, and how to write your own config files.
 
-## File Formats
+## Config Files 
+
+### File Formats
 
 Typically, configuration file formats in applications are based on [data-serialization languages](https://en.wikipedia.org/wiki/Serialization) such as JSON, XML, and YAML.
 
-In Terra the file formats used in config packs are flexible, as the functionality for reading and parsing different formats is provided via addons - this allows flexibility for developers to use whatever format they're comfortable in. Files contained inside a [config pack](./Config-Packs) will only attempt to load as configuration files if a **language addon** is installed that supports the file type. 
+In Terra the file formats used in config packs are flexible, as the functionality for reading and parsing different formats is provided via addons - this allows flexibility for developers to use whatever format they're most comfortable in. Files contained inside a [config pack](./Config-Packs) will only attempt to load as configuration files if a **language addon** is installed that supports the file type. 
 
 ### YAML
 
-The standard file format / language supported in Terra configurations is [YAML](https://en.wikipedia.org/wiki/YAML), as support for it is included as a core addon - meaning you do not have to install anything additional. Because of this, YAML will be the primary language used in examples and guides on this wiki.
+The standard file format / language supported in Terra configurations is [YAML](https://en.wikipedia.org/wiki/YAML), as support for it comes pre-installed as a language addon with standard Terra releases. Because of this, YAML will be the primary language used in examples and guides on this wiki.
 
-The YAML language addon loads text files with the extension `.yml`, which are required to abide by the [YAML spec](https://yaml.org/spec/) in order to load correctly. 
+> The YAML language addon attempts to load all text files with the extension `.yml` contained inside config packs, which are required to abide by the [YAML spec](https://yaml.org/spec/) in order to load correctly. 
 
 ### Creating a Config File
 
-When prompted to create a new config file, it is implied that you should create a new file using a format supported by your installed *language addon(s)*.
+If you have not installed any other language addons, the assumed process of creating a standard config file simply involves creating a new text file with the extension `.yml`.
 
-The assumed process of creating a standard config file simply involves creating a new text file with the extension `.yml` if you have not installed any other language addons.
+Otherwise, when prompted to create a new config file, it is implied that you should create a new file using a format supported by your installed *language addon(s)*.
 
-## Config Data Structures
+## Config Basics 
 
-When writing config files, it is good to have an understanding of how the data is represented when read by Terra, especially for use in interpreting config documentation.
+In this section, we will cover the basic ways data is written and formatted inside config files.
+
+> If you are already familiar with data structures and data-serialization languages, feel free to skim over this section and skip forward to [the next section](#Terra's-Config-Paradigm).
 
 ### Types
 
@@ -36,13 +40,13 @@ The main concept to understand is that of **data types** or simply **types**. Ty
 
 Typically when writing configs the data type will be inferred, but in many cases you will need to explicitly tell Terra what type you want to use. A piece of data that has a type is something we will call an **object**.
 
-All config files define a single object, which we will call a **top level object**. Let's create create a new config file in YAML where the top level object is of type **integer**. Integers represent whole numbers and as such, are written as whole numbers like so:
+All config files define a single object, which we will call a **top level object**. Let's create create a new config file in YAML where the top level object is of type `Integer`. Integers represent whole numbers and as such, are written as whole numbers like so:
 
 ```yaml
 42
 ```
 
-Another numerical type that is slightly different from integers is a **float**. The difference is that it can represent numbers that contain decimals:
+Another numerical type that is slightly different from integers is a `Float`. The difference is that it can represent numbers that contain decimals:
 
 ```yaml
 3.14159
@@ -50,7 +54,7 @@ Another numerical type that is slightly different from integers is a **float**. 
 
 > Typically config parameters that require integers will not accept a float, but parameters that require a float will accept integers.
 
-We can also represent things like text using a type called a **string**:
+We can also represent things like text using a type called a `String`:
 
 ```yaml
 This is a config of type string.
@@ -65,11 +69,11 @@ This is a config of type string.
 
 ### Maps
 
-By themselves, integers, floats, and strings aren't too useful, until we start assigning labels to them. We can do that using a type called a **map**.
+By themselves, integers, floats, and strings aren't too useful, until we start assigning labels to them. We can do that using a type called a `Map`.
 
 A map is a collection of objects, referred to individually as **values**, where each **value** in the collection is identified by another unique object called a **key**. A key and a value together are called a **key-value pair**.
 
-In YAML, a map is typically defined by writing the key object (usually a string), proceeded immediately by a colon and a space `: ` which is finally proceeded by the value object. Here we will make a new config where the *top level object* is a *map*, and both the *key* and *value* are of type string:
+In YAML, a map is typically defined by writing the key object (usually a string), proceeded immediately by a colon and a space `: ` which is finally proceeded by the value object. Here we will make a new config where the *top level object* is of type `Map`, and both the *key* and *value* are of type `String`:
 
 ```yaml
 this is a key: this is a value
@@ -85,11 +89,11 @@ meaning-of-life: 42
 
 ### Lists
 
-In addition to maps, we can also use **lists** to indicate a collection of data. Lists differ from maps in that each object called an **item** in a list is not assigned a unique key, but is instead identified by It's position as defined in the list.
+In addition to maps, we can also use a type called a `Lists` to indicate a collection of data. Lists differ from maps in that each object called an **item** in a list is not assigned a unique key, but is instead identified by It's position as defined in the list.
 
 Generally, every item contained within a list will be of the same type.
 
-In YAML, lists are denoted by prefixing objects with dashes `-` of the same indentation. Here is a config where the *top level object* is a list of strings:
+In YAML, lists are denoted by prefixing objects with dashes `-` of the same indentation. Here is a config where the *top level object* is a `List` of `String`s:
 
 ```yaml
 - A string
@@ -103,7 +107,7 @@ Because values in maps and items in lists can be of any type, It's possible to n
 
 For simple data types like integers and strings it is clear which key corresponds to which value, as they are typically contained on the same line, but maps and lists may span multiple lines, so we need a way of defining which objects are defined under which keys and items. In YAML, we can specify this kind of relationship via *indentation* - which is simply how many spaces come before the key one a line. We conventionally use two spaces to indicate 'one level' of indentation in YAML configs.
 
-Here is an example of a map contained within the value of another map (the top level object):
+Here is an example of a `Map` contained within the value of another `Map` (which would be the top level object):
 
 ```yaml
 parent key:
@@ -122,7 +126,7 @@ list of strings:
   - item 3
 ```
 
-### Data Structures
+### Combining Everything
 
 We can combine these different types to represent complex data structures, here is an example representing a shopping list, and some appointments using everything we have covered thus far:
 
@@ -148,23 +152,27 @@ appointments:
 
 In this example, our top level object is of type *map*, which contains two keys `shopping-list` and `appointments`. The value of both keys are *lists*, where each *item* in each list contains a *map*.
 
-### Referencing Config Keys
+## Terra's Config Paradigm
 
-When referring to keys nested inside maps, we use a combination of the parent key(s) separated by dots `.` to identify the desired key. For example in the following config, we can see the key `here.are.some.nested.keys` has the value `with a value`:
+In this section we will cover how Terra defines how configs must be structured, how these structured configs are interpreted and utilized by Terra, and how we can write configs that abide by these prescribed structures.
 
-```yaml
-here:
-  are:
-    some:
-      nested:
-        keys: with a value
-```
+### Templates
 
-### Config Parameters
+Most configurations follow what we will call a **template**. Templates can be thought of as *special versions of maps* which specify rules on how the contained key-value pairs must be structured. Many different templates exist in Terra and can each be regarded as their own types, just like strings and ints.
 
-With maps, and a method of specifying nested keys, we can now start defining config **parameters**. Parameters are the main method of defining behaviour via configuration, and are defined using *key-value pairs*.
+#### Parameters
 
-Typically to set parameters, we use the *key* to denote **what parameter** we want to set, and the *value* to **what the parameter should be set to**. For example, here are a couple parameters specified within a Terra config pack manifest that provides some basic information about the pack: 
+One of the main components of a templates is the specification of **parameters**. A parameter can be thought of as a single part of Terra that you can modify the behaviour of.
+
+The specification of a parameter inside a template involves:
+
+- What the name of the parameter is (which is also how it is referenced inside a template).
+
+- Whether the parameter is optional or required.
+
+- What the types can the parameter be set to. 
+
+To set parameters within a template, we use the *key* to denote **which parameter** we want to set, and the *value* to **what the parameter should be set to**. For example, here are a couple parameters specified within a Terra config pack manifest that provides some basic information about the pack: 
 
 ```yaml
 id: MY_PACK
@@ -172,34 +180,44 @@ version: 1.0.0
 author: Anon Y. Mous
 ```
 
-Some conventions to keep in mind with parameters:
+Parameters may also be nested under multiple maps within a template. For example in the below config, the top level object may abide by a template and specify a parameter that is nested, which we can see has the value `a parameter value`.
 
-- The *key* object of a parameter will always be a string, where all characters are lowercase, and dashes `-` are used in place of spaces.
+```yaml
+a:
+  nested:
+    parameter: a parameter value
+```
 
-- Parameters are named by the key object. For example, the first parameter of the above config is called `id`.
+When referring to parameters within templates, we use a combination of the parent key(s) separated by dots `.` to identify the desired parameter. Using the above config, we would refer to the specified parameter as `a.nested.parameter`.
+
+Some parameter conventions to keep in mind:
+
+- The parent *key* object(s) of a parameter will always be of type string, where all characters are lowercase, and dashes `-` are used in place of spaces.
 
 - The *type* of the *value object* is considered the *parameter's type*.
 
-### Templates
+### Working With Templates
 
-Most configurations follow what we will call a **template**. Templates are special versions of maps which specify rules on how the contained data must be structured. These rules typically involve *required* and *optional* parameters, as well as the types of each parameter. Many templates exist within Terra and can each be regarded as unique types.
+For the sake of explanation, let's invent a new template to work with called `AnimalTemplate`. The `AnimalTemplate` type specifies:
 
-Templates are defined internally via the API and installed addons, and are interpreted by Terra using things called **config loaders**.
+- A required parameter called `color` that must be of type `string`
 
-For the sake of explanation, let's invent a new template called `AnimalTemplate`. The `AnimalTemplate` type specifies:
+- A required parameter called `legs` that must be of type `integer`.
 
-- A parameter called `color` that must be of type `string`
-
-- A parameter called `legs` that must be of type `integer`.
-
-We can then write a new config using our new type: 
+We can then write a new config using our new type assuming our top level object is of type `AnimalTemplate`: 
 
 ```yaml
 color: grey
 legs: 4
 ```
 
-If we were to *document* this type, it may look like this:
+Because `AnimalTemplate` contains these parameter specifications, if we write a config that does not abide by them, then Terra will fail to load the config. For example, the following config would not load because 1. `color` has not been specified and is a required parameter, and 2. `legs` is not of the required type integer: 
+
+```yaml
+legs: two
+```
+
+If we were to *document* `AnimalTemplate`, it may look like this:
 
 > ---
 >
@@ -241,7 +259,9 @@ Great, now that we have a template to describe an animal, let's create a new tem
 >
 > ---
 
-We can now use `AnimalTemplate` within our new `ZooTemplate` and create a config like so:
+The interesting thing to note here with `ZooTemplate` is we have now treated `AnimalTemplate` as the required value type of the `animals` parameter. This ability to utilize templates like any other type allows for highly complex config specs, and is one of the key features of Terra's config system.
+
+We can now use `AnimalTemplate` within our new `ZooTemplate` and create a config able to be read and interpreted by the config loader like so:
 
 ```yaml
 description: A zoo of Australian animals.
@@ -256,7 +276,9 @@ animals:
 
 ### Config Types
 
-In cases like above, sometimes it
+Now that we have covered what templates are, what they do, and how we write configs according to them, how does Terra know which template the config should use?
+
+This is where the `type` parameter comes in handy. 
 
 We employ a standard way of specifying the type of ob is via the `type` key. This works this by setting the [template type](#Template-Types) of the map it's defined in based on the specified value. This specified value is typically something called a **registry key**, which is used internally to retrieve the template type.
 
